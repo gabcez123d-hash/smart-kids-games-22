@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Smart English Quiz - Mrs. Hanan Eid</title>
+<style>
+:root{--purple:#7c3aed;--pink:#ff5fa2;--gold:#ffc83d;--blue:#39bdf8;--green:#35c97b;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial, sans-serif;min-height:100vh;color:#29224f;background:
+radial-gradient(circle at top left,#ffe1f1 0 20%,transparent 35%),
+radial-gradient(circle at bottom right,#dff5ff 0 22%,transparent 40%),
+linear-gradient(135deg,#fff7d7,#f4e8ff,#e4fbff);}
+.wrap{max-width:1100px;margin:auto;padding:18px}
+.card{background:rgba(255,255,255,.94);border-radius:32px;padding:24px;box-shadow:0 18px 45px #49337a24;margin:16px 0;border:2px solid #ffffff}
+.hero{display:grid;grid-template-columns:1.5fr .8fr;gap:20px;align-items:center;overflow:hidden;position:relative}
+h1{font-size:42px;margin:0;color:var(--purple)} h2{color:var(--purple)} .pink{color:var(--pink)} .gold{color:#b98500}
+.avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;border:7px solid #fff;box-shadow:0 0 0 5px var(--gold),0 0 28px #ff6bd6}
+.bubble{background:#fff6c9;border:3px solid var(--gold);border-radius:22px;padding:12px;margin-top:10px;font-weight:700}
+input,select,textarea{width:100%;padding:14px;border-radius:16px;border:2px solid #dfd2ff;font-size:16px}
+button{border:0;border-radius:18px;padding:14px 18px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 14px #0002;transition:.2s}
+button:hover{transform:translateY(-2px)} .btn{background:var(--purple);color:white} .green{background:var(--green);color:white} .orange{background:var(--gold)} .pinkbtn{background:var(--pink);color:white}
+.grade-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.grade-card{min-height:95px;background:linear-gradient(135deg,#fff,#f7efff);border:3px solid #ebdcff;color:#3b2a68}
+.grade-card b{font-size:18px} .hide{display:none} .center{text-align:center} .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:15px} .option{text-align:left;background:white;border:3px solid #eadfff;color:#282248;padding:18px;font-size:20px}
+.correct{border-color:#23c56d;background:#eafff2} .wrong{border-color:#ff5959;background:#fff0f0}
+.progressbar{height:14px;background:#eadfff;border-radius:99px;overflow:hidden} #bar{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold),var(--blue));transition:.4s}
+.cert{position:relative;overflow:hidden;text-align:center;min-height:650px;border:0;background:linear-gradient(135deg,#f8e8ff,#fff7d7,#ddf6ff)}
+.cert:before{content:"";position:absolute;inset:16px;border:9px solid transparent;border-radius:28px;background:linear-gradient(135deg,#7c3aed,#ff5fa2,#ffc83d,#39bdf8) border-box;mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);mask-composite:exclude;pointer-events:none}
+.pix-bg{position:absolute;inset:0;opacity:.22;background:
+radial-gradient(circle at 12% 20%,#ff9bd2 0 7%,transparent 8%),
+radial-gradient(circle at 85% 18%,#8be9ff 0 7%,transparent 8%),
+radial-gradient(circle at 18% 84%,#ffd76e 0 8%,transparent 9%),
+radial-gradient(circle at 86% 82%,#b999ff 0 8%,transparent 9%)}
+.cert-content{position:relative;padding:55px 42px} .cert-title{font-size:44px;color:#5b2a86;margin:8px 0;text-shadow:2px 3px #fff}
+.cert-name{font-size:50px;color:#e04f9a;font-family:cursive;text-decoration:underline;text-underline-offset:12px}
+.cert-logo{width:115px;height:115px;border-radius:50%;object-fit:cover;border:6px solid white;box-shadow:0 0 0 5px var(--gold),0 15px 25px #0002}
+.stars{font-size:44px;color:#ffc400} .small{font-size:13px;color:#666} .admin-q{border:2px solid #eee0ff;border-radius:20px;padding:14px;margin:12px 0;background:#fff}
+.no-print{} @media(max-width:800px){.hero{grid-template-columns:1fr}.grade-grid{grid-template-columns:1fr 1fr}.options{grid-template-columns:1fr}h1{font-size:32px}}
+@media print{body{background:white}.header,#home,#quiz,#admin,.no-print{display:none!important}.wrap{max-width:none;padding:0}.card{box-shadow:none;margin:0}.cert{width:100vw;min-height:100vh}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="card hero header">
+  <div><h1>📘 Smart English Quiz</h1><h2>With <span class="pink">Mrs. Hanan Eid</span> ✨</h2><p>Fun English quizzes from Grade 1 Primary to Prep 2</p></div>
+  <div class="center"><img id="avatarTop" class="avatar"><div class="bubble">Ready, English Star? 🌟</div></div>
+ </div>
+
+ <div id="home" class="card center">
+  <h2>🎮 Choose Your Quiz</h2>
+  <input id="studentName" placeholder="Student name هنا..." style="max-width:520px">
+  <h3>Choose grade 👇</h3>
+  <div class="grade-grid" id="gradeGrid"></div>
+  <p class="small">كل صف = 20 سؤال + صوت + شهادة Pixar-style 🏆</p>
+  <button onclick="openAdmin()">✏️ Teacher Settings / Paste Questions</button>
+ </div>
+
+ <div id="quiz" class="card hide">
+  <div class="row"><button onclick="goHome()">⬅ Home</button><b id="progress"></b><button onclick="playMyVoice()">🔊 Replay</button></div>
+  <div class="progressbar"><div id="bar"></div></div>
+  <h2 id="questionText"></h2><div class="options" id="options"></div>
+  <div class="row" style="margin-top:18px"><b id="scoreBox">Score: 0</b><button class="green" onclick="nextQuestion()">Next ➜</button></div>
+ </div>
+
+ <div id="result" class="card cert hide">
+  <div class="pix-bg"></div>
+  <div class="cert-content">
+   <img id="certLogoImg" class="cert-logo">
+   <div class="stars">🌟 🏆 🌟</div>
+   <h1 class="cert-title">Certificate of Achievement</h1>
+   <p>This certificate is proudly presented to</p>
+   <h1 id="certName" class="cert-name"></h1>
+   <h2 id="certText"></h2>
+   <p><b>Grade:</b> <span id="certGrade"></span> | <b>Date:</b> <span id="date"></span></p>
+   <h2>Excellent Work! Keep learning English 💜</h2>
+   <p><b>Prepared by:</b> <span class="pink">Mrs. Hanan Eid</span></p>
+   <p id="saveStatus" class="small no-print"></p>
+   <div class="no-print"><button class="green" onclick="window.print()">🖨️ Save PDF / Print</button> <button onclick="goHome()">🏠 Home</button></div>
+  </div>
+ </div>
+
+ <div id="admin" class="card hide">
+  <button onclick="goHome()">⬅ Back</button><h2>👩‍🏫 Teacher Settings</h2>
+  <h3>📸 Teacher Photo</h3><input type="file" accept="image/*" onchange="uploadAvatar(event)">
+  <h3>🏷️ Certificate Logo</h3><input type="file" accept="image/*" onchange="uploadLogo(event)">
+  <h3>🎤 Voice Note for Selected Grade</h3>
+  <p class="small">اختاري الصف من القائمة تحت الأول، ثم ارفعي صوت هذا الصف فقط. كل صف له صوت منفصل.</p>
+  <input type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.webm" onchange="uploadVoice(event)">
+  <div class="row" style="justify-content:flex-start;margin-top:8px">
+    <button onclick="playMyVoice()">▶️ Test Grade Voice</button>
+    <button onclick="stopMyVoice()">⏹️ Stop Voice</button>
+    <button class="pinkbtn" onclick="deleteMyVoice()">🗑️ Delete Grade Voice</button>
+  </div>
+  <p class="small">الصوت لن يعمل تلقائيًا في النهاية، ولن يتكرر بعد انتهاء الأسئلة.</p>
+  <h3>📊 Google Sheets Web App URL</h3><input id="sheetUrl" placeholder="Paste Apps Script Web App URL"><button class="green" onclick="saveSettings()">💾 Save Settings</button>
+  <hr><h3>🔥 Paste Questions</h3>
+  <select id="adminGrade" onchange="renderAdminQuestions()"></select>
+  <textarea id="pasteBox" rows="10" placeholder="Question here
+A) option
+B) correct *
+C) option
+D) option"></textarea>
+  <button class="orange" onclick="importPastedQuestions()">📥 Import Pasted Questions</button>
+  <div id="adminQuestions"></div><button class="green" onclick="addQuestion()">➕ Add Question</button><button class="btn" onclick="saveQuestions()">💾 Save Questions</button>
+ </div>
+</div>
+<script>
+const GRADES={"grade1": "Grade 1 Primary", "grade2": "Grade 2 Primary", "grade3": "Grade 3 Primary", "grade4": "Grade 4 Primary", "grade5": "Grade 5 Primary", "grade6": "Grade 6 Primary", "prep1": "Prep 1", "prep2": "Prep 2"};
+const DEFAULT_AVATAR="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><rect width='100%' height='100%' fill='%23f5e8ff'/><circle cx='110' cy='80' r='50' fill='%23f3c7a5'/><path d='M45 95 Q110 15 175 95 L175 180 L45 180 Z' fill='%23845ef7'/><circle cx='92' cy='82' r='6'/><circle cx='128' cy='82' r='6'/><path d='M88 112 Q110 128 132 112' stroke='black' fill='none' stroke-width='5'/><text x='110' y='205' text-anchor='middle' font-size='22'>Teacher</text></svg>";
+let data=JSON.parse(localStorage.getItem("quizQuestionsV2")||'null') || {"grade1": [{"question": "I ___ a student.", "options": ["am", "is", "are", "be"], "answer": 0}, {"question": "Choose the correct color: The sky is ___.", "options": ["blue", "green", "red", "black"], "answer": 0}, {"question": "What is the plural of book?", "options": ["books", "bookes", "bookies", "book"], "answer": 0}, {"question": "She ___ happy.", "options": ["am", "is", "are", "be"], "answer": 1}, {"question": "We ___ English.", "options": ["like", "likes", "liking", "liked"], "answer": 0}, {"question": "A teacher works at a ___.", "options": ["school", "hospital", "farm", "bank"], "answer": 0}, {"question": "The opposite of big is ___.", "options": ["small", "tall", "long", "hot"], "answer": 0}, {"question": "I can see with my ___.", "options": ["eyes", "ears", "hands", "feet"], "answer": 0}, {"question": "Choose the correct sentence.", "options": ["He is my friend.", "He are my friend.", "He am my friend.", "He be my friend."], "answer": 0}, {"question": "The past of go is ___.", "options": ["went", "goed", "goes", "going"], "answer": 0}, {"question": "There ___ five apples.", "options": ["is", "are", "am", "be"], "answer": 1}, {"question": "I have ___ orange.", "options": ["a", "an", "the", "any"], "answer": 1}, {"question": "She goes to school ___ bus.", "options": ["by", "on", "in", "at"], "answer": 0}, {"question": "What do bees make?", "options": ["honey", "milk", "bread", "rice"], "answer": 0}, {"question": "He ___ football yesterday.", "options": ["played", "plays", "play", "playing"], "answer": 0}, {"question": "The sun rises in the ___.", "options": ["east", "west", "north", "south"], "answer": 0}, {"question": "We use a ruler to measure ___.", "options": ["length", "sound", "smell", "taste"], "answer": 0}, {"question": "I am ___ than my little brother.", "options": ["taller", "tallest", "tall", "more tall"], "answer": 0}, {"question": "Please ___ the question carefully.", "options": ["read", "reads", "reading", "readed"], "answer": 0}, {"question": "The moral of a story is the ___.", "options": ["message", "place", "time", "name"], "answer": 0}], "grade2": [{"question": "I ___ a student.", "options": ["am", "is", "are", "be"], "answer": 0}, {"question": "Choose the correct color: The sky is ___.", "options": ["blue", "green", "red", "black"], "answer": 0}, {"question": "What is the plural of book?", "options": ["books", "bookes", "bookies", "book"], "answer": 0}, {"question": "She ___ happy.", "options": ["am", "is", "are", "be"], "answer": 1}, {"question": "We ___ English.", "options": ["like", "likes", "liking", "liked"], "answer": 0}, {"question": "A teacher works at a ___.", "options": ["school", "hospital", "farm", "bank"], "answer": 0}, {"question": "The opposite of big is ___.", "options": ["small", "tall", "long", "hot"], "answer": 0}, {"question": "I can see with my ___.", "options": ["eyes", "ears", "hands", "feet"], "answer": 0}, {"question": "Choose the correct sentence.", "options": ["He is my friend.", "He are my friend.", "He am my friend.", "He be my friend."], "answer": 0}, {"question": "The past of go is ___.", "options": ["went", "goed", "goes", "going"], "answer": 0}, {"question": "There ___ five apples.", "options": ["is", "are", "am", "be"], "answer": 1}, {"question": "I have ___ orange.", "options": ["a", "an", "the", "any"], "answer": 1}, {"question": "She goes to school ___ bus.", "options": ["by", "on", "in", "at"], "answer": 0}, {"question": "What do bees make?", "options": ["honey", "milk", "bread", "rice"], "answer": 0}, {"question": "He ___ football yesterday.", "options": ["played", "plays", "play", "playing"], "answer": 0}, {"question": "The sun rises in the ___.", "options": ["east", "west", "north", "south"], "answer": 0}, {"question": "We use a ruler to measure ___.", "options": ["length", "sound", "smell", "taste"], "answer": 0}, {"question": "I am ___ than my little brother.", "options": ["taller", "tallest", "tall", "more tall"], "answer": 0}, {"question": "Please ___ the question carefully.", "options": ["read", "reads", "reading", "readed"], "answer": 0}, {"question": "The moral of a story is the ___.", "options": ["message", "place", "time", "name"], "answer": 0}], "grade3": [{"question": "I ___ a student.", "options": ["am", "is", "are", "be"], "answer": 0}, {"question": "Choose the correct color: The sky is ___.", "options": ["blue", "green", "red", "black"], "answer": 0}, {"question": "What is the plural of book?", "options": ["books", "bookes", "bookies", "book"], "answer": 0}, {"question": "She ___ happy.", "options": ["am", "is", "are", "be"], "answer": 1}, {"question": "We ___ English.", "options": ["like", "likes", "liking", "liked"], "answer": 0}, {"question": "A teacher works at a ___.", "options": ["school", "hospital", "farm", "bank"], "answer": 0}, {"question": "The opposite of big is ___.", "options": ["small", "tall", "long", "hot"], "answer": 0}, {"question": "I can see with my ___.", "options": ["eyes", "ears", "hands", "feet"], "answer": 0}, {"question": "Choose the correct sentence.", "options": ["He is my friend.", "He are my friend.", "He am my friend.", "He be my friend."], "answer": 0}, {"question": "The past of go is ___.", "options": ["went", "goed", "goes", "going"], "answer": 0}, {"question": "There ___ five apples.", "options": ["is", "are", "am", "be"], "answer": 1}, {"question": "I have ___ orange.", "options": ["a", "an", "the", "any"], "answer": 1}, {"question": "She goes to school ___ bus.", "options": ["by", "on", "in", "at"], "answer": 0}, {"question": "What do bees make?", "options": ["honey", "milk", "bread", "rice"], "answer": 0}, {"question": "He ___ football yesterday.", "options": ["played", "plays", "play", "playing"], "answer": 0}, {"question": "The sun rises in the ___.", "options": ["east", "west", "north", "south"], "answer": 0}, {"question": "We use a ruler to measure ___.", "options": ["length", "sound", "smell", "taste"], "answer": 0}, {"question": "I am ___ than my little brother.", "options": ["taller", "tallest", "tall", "more tall"], "answer": 0}, {"question": "Please ___ the question carefully.", "options": ["read", "reads", "reading", "readed"], "answer": 0}, {"question": "The moral of a story is the ___.", "options": ["message", "place", "time", "name"], "answer": 0}], "grade4": [{"question": "I ___ a student.", "options": ["am", "is", "are", "be"], "answer": 0}, {"question": "Choose the correct color: The sky is ___.", "options": ["blue", "green", "red", "black"], "answer": 0}, {"question": "What is the plural of book?", "options": ["books", "bookes", "bookies", "book"], "answer": 0}, {"question": "She ___ happy.", "options": ["am", "is", "are", "be"], "answer": 1}, {"question": "We ___ English.", "options": ["like", "likes", "liking", "liked"], "answer": 0}, {"question": "A teacher works at a ___.", "options": ["school", "hospital", "farm", "bank"], "answer": 0}, {"question": "The opposite of big is ___.", "options": ["small", "tall", "long", "hot"], "answer": 0}, {"question": "I can see with my ___.", "options": ["eyes", "ears", "hands", "feet"], "answer": 0}, {"question": "Choose the correct sentence.", "options": ["He is my friend.", "He are my friend.", "He am my friend.", "He be my friend."], "answer": 0}, {"question": "The past of go is ___.", "options": ["went", "goed", "goes", "going"], "answer": 0}, {"question": "There ___ five apples.", "options": ["is", "are", "am", "be"], "answer": 1}, {"question": "I have ___ orange.", "options": ["a", "an", "the", "any"], "answer": 1}, {"question": "She goes to school ___ bus.", "options": ["by", "on", "in", "at"], "answer": 0}, {"question": "What do bees make?", "options": ["honey", "milk", "bread", "rice"], "answer": 0}, {"question": "He ___ football yesterday.", "options": ["played", "plays", "play", "playing"], "answer": 0}, {"question": "The sun rises in the ___.", "options": ["east", "west", "north", "south"], "answer": 0}, {"question": "We use a ruler to measure ___.", "options": ["length", "sound", "smell", "taste"], "answer": 0}, {"question": "I am ___ than my little brother.", "options": ["taller", "tallest", "tall", "more tall"], "answer": 0}, {"question": "Please ___ the question carefully.", "options": ["read", "reads", "reading", "readed"], "answer": 0}, {"question": "The moral of a story is the ___.", "options": ["message", "place", "time", "name"], "answer": 0}], "grade5": [{"question": "I ___ a student.", "options": ["am", "is", "are", "be"], "answer": 0}, {"question": "Choose the correct color: The sky is ___.", "options": ["blue", "green", "red", "black"], "answer": 0}, {"question": "What is the plural of book?", "options": ["books", "bookes", "bookies", "book"], "answer": 0}, {"question": "She ___ happy.", "options": ["am", "is", "are", "be"], "answer": 1}, {"question": "We ___ English.", "options": ["like", "likes", "liking", "liked"], "answer": 0}, {"question": "A teacher works at a ___.", "options": ["school", "hospital", "farm", "bank"], "answer": 0}, {"question": "The opposite of big is ___.", "options": ["small", "tall", "long", "hot"], "answer": 0}, {"question": "I can see with my ___.", "options": ["eyes", "ears", "hands", "feet"], "answer": 0}, {"question": "Choose the correct sentence.", "options": ["He is my friend.", "He are my friend.", "He am my friend.", "He be my friend."], "answer": 0}, {"question": "The past of go is ___.", "options": ["went", "goed", "goes", "going"], "answer": 0}, {"question": "There ___ five apples.", "options": ["is", "are", "am", "be"], "answer": 1}, {"question": "I have ___ orange.", "options": ["a", "an", "the", "any"], "answer": 1}, {"question": "She goes to school ___ bus.", "options": ["by", "on", "in", "at"], "answer": 0}, {"question": "What do bees make?", "options": ["honey", "milk", "bread", "rice"], "answer": 0}, {"question": "He ___ football yesterday.", "options": ["played", "plays", "play", "playing"], "answer": 0}, {"question": "The sun rises in the ___.", "options": ["east", "west", "north", "south"], "answer": 0}, {"question": "We use a ruler to measure ___.", "options": ["length", "sound", "smell", "taste"], "answer": 0}, {"question": "I am ___ than my little brother.", "options": ["taller", "tallest", "tall", "more tall"], "answer": 0}, {"question": "Please ___ the question carefully.", "options": ["read", "reads", "reading", "readed"], "answer": 0}, {"question": "The moral of a story is the ___.", "options": ["message", "place", "time", "name"], "answer": 0}], "grade6": [{"question": "I ___ a student.", "options": ["am", "is", "are", "be"], "answer": 0}, {"question": "Choose the correct color: The sky is ___.", "options": ["blue", "green", "red", "black"], "answer": 0}, {"question": "What is the plural of book?", "options": ["books", "bookes", "bookies", "book"], "answer": 0}, {"question": "She ___ happy.", "options": ["am", "is", "are", "be"], "answer": 1}, {"question": "We ___ English.", "options": ["like", "likes", "liking", "liked"], "answer": 0}, {"question": "A teacher works at a ___.", "options": ["school", "hospital", "farm", "bank"], "answer": 0}, {"question": "The opposite of big is ___.", "options": ["small", "tall", "long", "hot"], "answer": 0}, {"question": "I can see with my ___.", "options": ["eyes", "ears", "hands", "feet"], "answer": 0}, {"question": "Choose the correct sentence.", "options": ["He is my friend.", "He are my friend.", "He am my friend.", "He be my friend."], "answer": 0}, {"question": "The past of go is ___.", "options": ["went", "goed", "goes", "going"], "answer": 0}, {"question": "There ___ five apples.", "options": ["is", "are", "am", "be"], "answer": 1}, {"question": "I have ___ orange.", "options": ["a", "an", "the", "any"], "answer": 1}, {"question": "She goes to school ___ bus.", "options": ["by", "on", "in", "at"], "answer": 0}, {"question": "What do bees make?", "options": ["honey", "milk", "bread", "rice"], "answer": 0}, {"question": "He ___ football yesterday.", "options": ["played", "plays", "play", "playing"], "answer": 0}, {"question": "The sun rises in the ___.", "options": ["east", "west", "north", "south"], "answer": 0}, {"question": "We use a ruler to measure ___.", "options": ["length", "sound", "smell", "taste"], "answer": 0}, {"question": "I am ___ than my little brother.", "options": ["taller", "tallest", "tall", "more tall"], "answer": 0}, {"question": "Please ___ the question carefully.", "options": ["read", "reads", "reading", "readed"], "answer": 0}, {"question": "The moral of a story is the ___.", "options": ["message", "place", "time", "name"], "answer": 0}], "prep1": [{"question": "I ___ a student.", "options": ["am", "is", "are", "be"], "answer": 0}, {"question": "Choose the correct color: The sky is ___.", "options": ["blue", "green", "red", "black"], "answer": 0}, {"question": "What is the plural of book?", "options": ["books", "bookes", "bookies", "book"], "answer": 0}, {"question": "She ___ happy.", "options": ["am", "is", "are", "be"], "answer": 1}, {"question": "We ___ English.", "options": ["like", "likes", "liking", "liked"], "answer": 0}, {"question": "A teacher works at a ___.", "options": ["school", "hospital", "farm", "bank"], "answer": 0}, {"question": "The opposite of big is ___.", "options": ["small", "tall", "long", "hot"], "answer": 0}, {"question": "I can see with my ___.", "options": ["eyes", "ears", "hands", "feet"], "answer": 0}, {"question": "Choose the correct sentence.", "options": ["He is my friend.", "He are my friend.", "He am my friend.", "He be my friend."], "answer": 0}, {"question": "The past of go is ___.", "options": ["went", "goed", "goes", "going"], "answer": 0}, {"question": "There ___ five apples.", "options": ["is", "are", "am", "be"], "answer": 1}, {"question": "I have ___ orange.", "options": ["a", "an", "the", "any"], "answer": 1}, {"question": "She goes to school ___ bus.", "options": ["by", "on", "in", "at"], "answer": 0}, {"question": "What do bees make?", "options": ["honey", "milk", "bread", "rice"], "answer": 0}, {"question": "He ___ football yesterday.", "options": ["played", "plays", "play", "playing"], "answer": 0}, {"question": "The sun rises in the ___.", "options": ["east", "west", "north", "south"], "answer": 0}, {"question": "We use a ruler to measure ___.", "options": ["length", "sound", "smell", "taste"], "answer": 0}, {"question": "I am ___ than my little brother.", "options": ["taller", "tallest", "tall", "more tall"], "answer": 0}, {"question": "Please ___ the question carefully.", "options": ["read", "reads", "reading", "readed"], "answer": 0}, {"question": "The moral of a story is the ___.", "options": ["message", "place", "time", "name"], "answer": 0}], "prep2": [{"question": "I ___ a student.", "options": ["am", "is", "are", "be"], "answer": 0}, {"question": "Choose the correct color: The sky is ___.", "options": ["blue", "green", "red", "black"], "answer": 0}, {"question": "What is the plural of book?", "options": ["books", "bookes", "bookies", "book"], "answer": 0}, {"question": "She ___ happy.", "options": ["am", "is", "are", "be"], "answer": 1}, {"question": "We ___ English.", "options": ["like", "likes", "liking", "liked"], "answer": 0}, {"question": "A teacher works at a ___.", "options": ["school", "hospital", "farm", "bank"], "answer": 0}, {"question": "The opposite of big is ___.", "options": ["small", "tall", "long", "hot"], "answer": 0}, {"question": "I can see with my ___.", "options": ["eyes", "ears", "hands", "feet"], "answer": 0}, {"question": "Choose the correct sentence.", "options": ["He is my friend.", "He are my friend.", "He am my friend.", "He be my friend."], "answer": 0}, {"question": "The past of go is ___.", "options": ["went", "goed", "goes", "going"], "answer": 0}, {"question": "There ___ five apples.", "options": ["is", "are", "am", "be"], "answer": 1}, {"question": "I have ___ orange.", "options": ["a", "an", "the", "any"], "answer": 1}, {"question": "She goes to school ___ bus.", "options": ["by", "on", "in", "at"], "answer": 0}, {"question": "What do bees make?", "options": ["honey", "milk", "bread", "rice"], "answer": 0}, {"question": "He ___ football yesterday.", "options": ["played", "plays", "play", "playing"], "answer": 0}, {"question": "The sun rises in the ___.", "options": ["east", "west", "north", "south"], "answer": 0}, {"question": "We use a ruler to measure ___.", "options": ["length", "sound", "smell", "taste"], "answer": 0}, {"question": "I am ___ than my little brother.", "options": ["taller", "tallest", "tall", "more tall"], "answer": 0}, {"question": "Please ___ the question carefully.", "options": ["read", "reads", "reading", "readed"], "answer": 0}, {"question": "The moral of a story is the ___.", "options": ["message", "place", "time", "name"], "answer": 0}]};
+let grade,questions,index=0,score=0,answered=false;
+let currentAudio=null;
+function init(){
+ const av=localStorage.getItem("teacherAvatar")||DEFAULT_AVATAR; avatarTop.src=av; certLogoImg.src=localStorage.getItem("certLogo")||av; sheetUrl.value=localStorage.getItem("sheetUrl")||"";
+ gradeGrid.innerHTML=Object.entries(GRADES).map(([k,v])=>`<button class="grade-card" onclick="startQuiz('${k}')"><b>${v}</b><br><span>20 Questions 🚀</span></button>`).join("");
+ adminGrade.innerHTML=Object.entries(GRADES).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+ const urlGrade=new URLSearchParams(location.search).get("grade"); if(urlGrade&&GRADES[urlGrade]){setTimeout(()=>{adminGrade.value=urlGrade;},100)}
+}
+function show(id){["home","quiz","result","admin"].forEach(x=>document.getElementById(x).classList.add("hide"));document.getElementById(id).classList.remove("hide")}
+function startQuiz(g){if(!studentName.value.trim()){alert("Please write student name");return}grade=g;questions=data[g]||[];index=0;score=0;show("quiz");renderQuestion()}
+function renderQuestion(){answered=false;let item=questions[index];progress.innerText=`${GRADES[grade]} • Question ${index+1} / ${questions.length}`;bar.style.width=((index)/questions.length*100)+"%";questionText.innerText=item.question;scoreBox.innerText="Score: "+score;options.innerHTML="";item.options.forEach((op,i)=>{let b=document.createElement("button");b.className="option";b.innerHTML=String.fromCharCode(65+i)+") "+op;b.onclick=()=>choose(i,b);options.appendChild(b)});/* voice does not auto-play to prevent overlap */}
+function choose(i){if(answered)return;answered=true;let c=questions[index].answer;[...document.querySelectorAll(".option")].forEach((b,k)=>{if(k===c)b.classList.add("correct");if(k===i&&i!==c)b.classList.add("wrong")});if(i===c){score++;tone(740)}else tone(180);scoreBox.innerText="Score: "+score;setTimeout(()=>{},300)}
+function nextQuestion(){if(index<questions.length-1){index++;renderQuestion()}else finishQuiz()}
+function finishQuiz(){show("result");bar.style.width="100%";let name=studentName.value.trim(), date=new Date().toLocaleDateString();certName.innerText=name;certGrade.innerText=GRADES[grade];date.innerText=date;certText.innerText=`Score: ${score} / ${questions.length}`;saveResult(name,GRADES[grade],score+"/"+questions.length)}
+function saveResult(name,gradeName,scoreText){let url=localStorage.getItem("sheetUrl"); if(!url){saveStatus.innerText="Result not saved: add Google Sheets URL in Teacher Settings.";return} fetch(url,{method:"POST",mode:"no-cors",body:JSON.stringify({name,grade:gradeName,score:scoreText})}).then(()=>saveStatus.innerText="✅ Result sent to Google Sheets").catch(()=>saveStatus.innerText="⚠️ Could not save result")}
+function speakQuestion(){ playMyVoice(); }
+function tone(f){try{let ctx=new AudioContext(),o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.connect(g);g.connect(ctx.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.25);o.stop(ctx.currentTime+.25)}catch(e){}}
+function goHome(){show("home")} function openAdmin(){show("admin");renderAdminQuestions()}
+function uploadAvatar(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{localStorage.setItem("teacherAvatar",r.result);init();alert("Photo saved ✅")};r.readAsDataURL(f)}
+function uploadLogo(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{localStorage.setItem("certLogo",r.result);init();alert("Logo saved ✅")};r.readAsDataURL(f)}
+function openVoiceDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open("SmartEnglishQuizVoiceDB",1);
+  req.onupgradeneeded=()=>req.result.createObjectStore("voices");
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error);
+ });
+}
+async function saveVoiceBlob(file){
+ const g=document.getElementById("adminGrade")?.value || grade || "general";
+ const db=await openVoiceDB();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction("voices","readwrite");
+  tx.objectStore("voices").put(file,"voice_"+g);
+  tx.oncomplete=()=>resolve();
+  tx.onerror=()=>reject(tx.error);
+ });
+}
+async function getVoiceBlob(){
+ const g=grade || document.getElementById("adminGrade")?.value || "general";
+ const db=await openVoiceDB();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction("voices","readonly");
+  const req=tx.objectStore("voices").get("voice_"+g);
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error);
+ });
+}
+async function uploadVoice(e){
+ const f=e.target.files[0];
+ if(!f)return;
+ try{
+  await saveVoiceBlob(f);
+  localStorage.setItem("myVoiceName_"+(document.getElementById("adminGrade")?.value||"general"),f.name);
+  alert("Voice saved ✅\n" + f.name);
+ }catch(err){
+  alert("Could not save voice. Try a smaller MP3 file.");
+ }
+}
+async function playMyVoice(){
+ try{
+  const blob=await getVoiceBlob();
+  if(!blob){alert("No voice uploaded for this grade yet");return;}
+  if(currentAudio){
+    currentAudio.pause();
+    currentAudio.currentTime=0;
+    currentAudio=null;
+  }
+  const url=URL.createObjectURL(blob);
+  currentAudio=new Audio(url);
+  currentAudio.onended=()=>{URL.revokeObjectURL(url); currentAudio=null;};
+  currentAudio.onerror=()=>alert("This audio format may not be supported. Please use MP3.");
+  await currentAudio.play();
+ }catch(err){
+  alert("No voice for this grade, or click the page once then try again.");
+ }
+}
+function stopMyVoice(){
+ if(currentAudio){
+  currentAudio.pause();
+  currentAudio.currentTime=0;
+  currentAudio=null;
+ }
+}
+async function deleteMyVoice(){
+ try{
+  const db=await openVoiceDB();
+  const tx=db.transaction("voices","readwrite");
+  tx.objectStore("voices").delete("voice_"+(grade||document.getElementById("adminGrade")?.value||"general"));
+  tx.oncomplete=()=>{localStorage.removeItem("myVoiceName_"+(grade||document.getElementById("adminGrade")?.value||"general")); alert("Voice deleted ✅");};
+ }catch(err){alert("Voice deleted ✅");}
+}
+function saveSettings(){localStorage.setItem("sheetUrl",sheetUrl.value.trim());alert("Settings saved ✅")}
+function parsePastedQuestions(text){let blocks=text.trim().split(/\n\s*\n/).filter(Boolean),parsed=[];for(let block of blocks){let lines=block.split(/\n/).map(x=>x.trim()).filter(Boolean);if(lines.length<5)continue;let qq=lines[0].replace(/^\d+[\).\-\s]+/,"");let opts=[],ans=0;for(let i=1;i<lines.length&&opts.length<4;i++){let line=lines[i];let ok=/[⭐*✓✅]$/.test(line)||line.includes("⭐")||line.includes("✅");line=line.replace(/^[A-Da-d][\)\.\-\:]\s*/,"").replace(/[⭐*✓✅]/g,"").trim();opts.push(line);if(ok)ans=opts.length-1}if(qq&&opts.length===4)parsed.push({question:qq,options:opts,answer:ans})}return parsed}
+function importPastedQuestions(){let parsed=parsePastedQuestions(pasteBox.value);if(!parsed.length){alert("No valid questions found");return}let g=adminGrade.value;if(confirm(`Import ${parsed.length} questions to ${GRADES[g]}?`)){data[g]=parsed;localStorage.setItem("quizQuestionsV2",JSON.stringify(data));renderAdminQuestions();alert("Imported ✅")}}
+function renderAdminQuestions(){let g=adminGrade.value;adminQuestions.innerHTML="";(data[g]||[]).forEach((item,idx)=>{let d=document.createElement("div");d.className="admin-q";d.innerHTML=`<b>Q${idx+1}</b> <button onclick="deleteQuestion(${idx})">🗑️</button><textarea onchange="data['${g}'][${idx}].question=this.value">${item.question}</textarea>`+item.options.map((op,i)=>`<input onchange="data['${g}'][${idx}].options[${i}]=this.value" value="${op.replace(/"/g,'&quot;')}"><label><input type="radio" name="ans${idx}" ${item.answer===i?'checked':''} onchange="data['${g}'][${idx}].answer=${i}"> Correct ${String.fromCharCode(65+i)}</label>`).join("");adminQuestions.appendChild(d)})}
+function addQuestion(){let g=adminGrade.value;data[g].push({question:"New question",options:["A","B","C","D"],answer:0});renderAdminQuestions()}
+function deleteQuestion(i){let g=adminGrade.value;data[g].splice(i,1);renderAdminQuestions()} function saveQuestions(){localStorage.setItem("quizQuestionsV2",JSON.stringify(data));alert("Questions saved ✅")}
+init();
+</script>
+</body>
+</html>
